@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://api.weather.gov; base-uri 'none'; form-action 'none'">
+<title>Coaching note</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#17201b;--mut:#5b675f;--line:#dde2dc;--acc:#1d6b4f;--soft:#e4efe8;--bar:#9cc3ae;--avg:#c9541b;--warn:#8a4b00;--warnbg:#fbefd9;--awake:#e2703a;--rem:#8a76d6;--core:#8fb9dd;--deep:#2c65a8;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#121613;--card:#1b211d;--ink:#e9eeea;--mut:#a2aea6;--line:#303932;--acc:#7fceaa;--soft:#21352b;--bar:#4c7c65;--avg:#f0915c;--warn:#f3c67c;--warnbg:#3a2d15;--awake:#ee8a58;--rem:#a897ea;--core:#5f8fb9;--deep:#8fc0f5}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:700px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px 64px}
+h1{font-size:27px;line-height:1.2;margin:4px 0 8px;letter-spacing:-.01em}h2{font-size:20px;margin:32px 0 8px}h3{font-size:17px;margin:20px 0 6px}
+p{margin:0 0 10px}ul,ol{padding-left:22px;margin:0 0 10px}li{margin-bottom:6px}.mut{color:var(--mut);font-size:15px}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}th{color:var(--mut);font-weight:500;font-size:13px}
+.gl{font-size:14px}.gl td,.gl th{padding:9px 5px}.gl td:first-child,.gl th:first-child{padding-left:10px}.gl td:last-child,.gl th:last-child{padding-right:10px;white-space:nowrap}.gl th{white-space:normal!important}.tl td,.tl th{text-align:left}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.watch{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:12px 14px;margin-top:12px}
+.score{display:flex;align-items:baseline;gap:10px}.score b{font-size:44px;line-height:1;font-variant-numeric:tabular-nums}.score span{font-weight:600;color:var(--acc)}
+.meter{height:8px;background:var(--soft);border-radius:4px;margin:10px 0 12px}.meter i{display:block;height:100%;background:var(--acc);border-radius:4px}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);text-decoration:none;display:inline-block;cursor:pointer}.pri{background:var(--acc);color:var(--card)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--avg);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}svg{display:block;width:100%;height:auto}svg text{fill:var(--mut);font:12px -apple-system,system-ui,sans-serif}svg .e{fill:var(--ink);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut);margin-bottom:8px}.key i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px}
+details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:600;cursor:pointer;min-height:32px}pre{white-space:pre-wrap;word-break:break-all;background:var(--soft);padding:12px;border-radius:10px;font:14px/1.5 ui-monospace,Menlo,monospace}
+input[type=number]{font:inherit;width:84px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}label{display:block;margin:8px 0}
+textarea{width:100%;height:90px;font:16px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+#msg:not(:empty){background:var(--soft);padding:12px 14px;border-radius:12px;margin:12px 0}
+</style></head><body><main>
+<div id="msg" role="status" aria-live="polite"></div><div id="note"></div>
+<section id="tools"><h2>Tools</h2>
+<div class="row"><a class="btn pri" href="shortcuts://run-shortcut?name=Coaching%20Note">Refresh from Apple Health</a></div>
+<details id="setup"><summary>Set up the iPhone Shortcut</summary><div id="setupBody"></div></details>
+<details><summary>Biking limits</summary>
+<label>Lowest temperature <input type="number" id="tmin"> °F</label><label>Marginal down to <input type="number" id="tlow"> °F</label>
+<label>Highest gust <input type="number" id="gmax"> mph</label><label>Marginal up to <input type="number" id="ghigh"> mph</label><button id="saveLim">Save limits</button></details>
+<details><summary>History and backup</summary><p class="mut">Your history is stored only in this browser on this device. Save a backup now and then.</p>
+<div class="row"><button id="imp">Import history</button><button id="exp">Save a backup</button><button id="clr">Erase history</button></div><input type="file" id="file" accept=".json,application/json" hidden></details>
+<details><summary>Paste data by hand</summary><p class="mut">If the Shortcut can't open this page with the data, copy its text and paste it here.</p><textarea id="pasteBox" aria-label="Shortcut text"></textarea><div class="row"><button id="paste">Use this text</button></div></details>
+<details><summary>How the scores work</summary><p>Every score is a fixed formula, so the same data always gives the same result. No AI is involved.</p>
+<p><b>Recovery Index:</b> HRV against your 30-day average (35%), resting heart rate against your 30-day average (25%), last night's sleep against your average (25%) and yesterday's active energy (15%). Strong is 80 or more, Good 65–79, Fair 50–64, Low under 50.</p>
+<p><b>Sleep Score:</b> time asleep (40%), efficiency (20%), deep and REM share (20%), wake-ups (10%) and bedtime consistency (10%).</p><p class="mut">These are estimates, not medical advice.</p></details>
+</section></main>
+<script>
+'use strict';
+const KEY='coachingNote.v1',LAT=28.5383,LON=-81.3789,$=i=>document.getElementById(i);
+const blank=()=>({v:1,days:{},nights:{},lim:{tmin:62,tlow:60,gmax:17,ghigh:18},updated:null});
+let db=blank();try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.days)db=Object.assign(blank(),x)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){say('This browser would not save your history. Turn off Private Browsing and try again.');return false}}
+const say=t=>{$('msg').textContent=t};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const add=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);return x};
+const now=()=>window.__now?new Date(window.__now):new Date();
+const fmtD=(d,o)=>d.toLocaleDateString('en-US',o||{month:'short',day:'numeric'}),n0=x=>Math.round(x).toLocaleString('en-US');
+const mean=a=>{a=a.filter(x=>typeof x==='number'&&isFinite(x));return a.length?a.reduce((p,c)=>p+c,0)/a.length:null};
+const hc=m=>m?Math.floor(Math.round(m)/60)+':'+pad(Math.round(m)%60):'–';
+const dur=x=>{x=Math.abs(Math.round(x));return x<60?x+' min':hm(x)};
+const clamp=(x,a=0,b=100)=>Math.max(a,Math.min(b,x)),hm=m=>{m=Math.round(m);return Math.floor(m/60)+' h '+pad(m%60)+' m'};
+const clock=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60);return (h%12||12)+':'+pad(m%60)+(h<12?' AM':' PM')};
+function pdate(s){s=String(s).trim().replace(/[\u202f\u00a0]/g,' ');let m;if(m=s.match(/^(\d{4})-(\d\d)-(\d\d)$/))return new Date(+m[1],m[2]-1,+m[3]);
+ s=s.replace(/ at /i,' ').replace(/([+-]\d\d)(\d\d)$/,'$1:$2');const d=new Date(s);return isNaN(d)?null:d}
+const num=s=>{const m=String(s).replace(/,/g,'').match(/-?\d+(\.\d+)?/);return m?+m[0]:null};
+
+/* ---------- read the Shortcut text ---------- */
+function ingest(text){
+ const sec={};let cur=null;for(const raw of text.split(/\r?\n/)){const l=raw.trim();if(l[0]==='='){cur=l.slice(1).trim().toLowerCase();sec[cur]=[]}else if(cur&&l)sec[cur].push(l)}
+ const names=['steps','energy','exercise','resting','hrv'],warn=[];let got=0;
+ if(!('steps' in sec))throw Error("That doesn't look like the Shortcut's text. Check that the first line is =steps.");
+ const day=k=>db.days[k]||(db.days[k]={});
+ for(const k of names){const v=sec[k]||[],t=sec[k+' date']||[];
+  if(!v.length){warn.push(k+' was empty');continue}
+  if(v.length!==t.length){warn.push(k+' was skipped: '+v.length+' values but '+t.length+' dates');continue}
+  const by={};v.forEach((x,i)=>{const d=pdate(t[i]),q=num(x);if(d&&q!==null)(by[iso(d)]=by[iso(d)]||[]).push(q)});
+  const keys=Object.keys(by).sort();if(!keys.length){warn.push(k+' dates could not be read');continue}
+  keys.forEach((d,i)=>{const cum=names.indexOf(k)<3,val=cum?by[d].reduce((a,b)=>a+b,0):mean(by[d]);
+   if(i===0&&keys.length>1&&day(d)[k]!=null)return; /* the oldest day in the window is only part of a day */
+   day(d)[k]=Math.round(val*10)/10;got++})}
+ const sv=sec.sleep||[],ss=sec['sleep start']||[],se=sec['sleep end']||[];
+ if(sv.length&&sv.length===ss.length&&sv.length===se.length){
+  const segs=[];sv.forEach((x,i)=>{const a=pdate(ss[i]),b=pdate(se[i]),q=x.toLowerCase();if(!a||!b||b<=a||/bed/.test(q))return;
+   segs.push({s:/awake/.test(q)?'A':/rem/.test(q)?'R':/deep/.test(q)?'D':/core/.test(q)?'C':'U',a:+a,b:+b})});got+=nights(segs)}
+ else warn.push(sv.length?'sleep was skipped: its three lists have different lengths':'sleep was empty');
+ const wt=sec.workout||[],ws=sec['workout start']||[],we=sec['workout end']||[];
+ if('workout' in sec&&!wt.length)warn.push('workouts were empty');else if('workout' in sec){if(wt.length===ws.length&&wt.length===we.length){
+   let L=wt.map((t,i)=>({t,a:+pdate(ws[i]),b:+pdate(we[i])})).filter(w=>w.a&&w.b>w.a).sort((x,y)=>(y.b-y.a)-(x.b-x.a)),out=[];
+   for(const w of L){if(w.b-w.a<3e5)continue;if(out.some(o=>Math.min(o.b,w.b)-Math.max(o.a,w.a)>.5*(w.b-w.a)))continue;out.push(w)}
+   for(let i=0;i<6;i++)day(iso(add(now(),-i))).w=[];
+   out.sort((x,y)=>x.a-y.a).forEach(w=>{const k=iso(new Date(w.a));if(db.days[k]&&k>=iso(add(now(),-5)))db.days[k].w.push({t:w.t.slice(0,40),m:Math.round((w.b-w.a)/6e4)})})}
+  else warn.push('workouts were skipped: the three lists have different lengths')}
+ if(!got)throw Error('No Apple Health numbers came through. Unlock the iPhone, open Settings > Apps > Health > Data Access & Devices > Shortcuts, turn everything on, and run the Shortcut again.');
+ db.updated=+now();const cut=iso(add(now(),-400));for(const o of [db.days,db.nights])for(const k in o)if(k<cut)delete o[k];
+ const keep=iso(add(now(),-3));for(const k in db.nights)if(k<keep)delete db.nights[k].segs;
+ if(save())say(warn.length?'Updated, with gaps: '+warn.join('; ')+'.':'');}
+function nights(segs){
+ const staged=segs.filter(s=>'CDR'.includes(s.s));segs=segs.filter(s=>s.s!=='U'||!staged.some(t=>t.a<s.b&&t.b>s.a)).sort((x,y)=>x.a-y.a||y.b-x.b);
+ const cl=[];for(const s of segs){const c=cl[cl.length-1];if(c&&s.a-c.end<36e5){if(s.b<=c.end)continue;s.a=Math.max(s.a,c.end);c.g.push(s);c.end=s.b}else cl.push({g:[s],end:s.b})}
+ const by={};for(const c of cl){const g=c.g;while(g.length&&g[0].s==='A')g.shift();while(g.length&&g[g.length-1].s==='A')g.pop();if(!g.length)continue;
+  const sum=k=>g.filter(s=>s.s===k).reduce((p,s)=>p+(s.b-s.a)/6e4,0),a=g[0].a,b=g[g.length-1].b,d=new Date(b),A=new Date(a);
+  const r={on:0,a,b,D:sum('D'),R:sum('R'),C:sum('C'),U:sum('U'),aw:sum('A'),wk:g.filter(s=>s.s==='A').length,segs:g.map(s=>[s.s,Math.round((s.a-a)/600)/100,Math.round((s.b-s.a)/600)/100])};
+  r.asleep=r.D+r.R+r.C+r.U;r.night=(A.getHours()>=19||A.getHours()<6);r.bed=(a-+new Date(d.getFullYear(),d.getMonth(),d.getDate()))/6e4;(by[iso(d)]=by[iso(d)]||[]).push(r)}
+ const ks=Object.keys(by).sort();let n=0;ks.forEach((k,i)=>{const nt=by[k].filter(r=>r.night).sort((x,y)=>y.asleep-x.asleep)[0],nap=by[k].filter(r=>r!==nt).reduce((p,r)=>p+r.asleep,0);
+  if(i===0&&ks.length>1&&db.nights[k])return;if(!nt){if(nap){db.nights[k]=Object.assign(db.nights[k]||{},{nap:Math.round(nap)});n++}return}
+  const o={asleep:nt.asleep,D:nt.D,R:nt.R,C:nt.C,aw:nt.aw,wk:nt.wk,bed:nt.bed,wake:nt.bed+(nt.b-nt.a)/6e4,nap:Math.round(nap),segs:nt.segs};for(const q in o)if(typeof o[q]==='number')o[q]=Math.round(o[q]*10)/10;db.nights[k]=o;n++});return n}
+
+/* ---------- numbers ---------- */
+function calc(){const T=now(),y=iso(add(T,-1)),t=iso(T),D=db.days,N=db.nights,g=(i,k)=>{const d=D[iso(add(T,-i))];return d&&d[k]!=null?d[k]:null};
+ const span=(k,a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(g(i,k));return r},wc=i=>{const w=g(i,'w');return w?w.length:null};
+ const nt=i=>{const x=N[iso(add(T,-i))];return x&&x.asleep?x:null},nm=(k,a,b)=>{const r=[];for(let i=a;i<=b;i++){const x=nt(i);if(x&&x[k]!=null)r.push(x[k])}return mean(r)};
+ const c={T,y,t,g,wc,nt,D,N};c.m={};for(const k of ['steps','energy','exercise','resting','hrv'])c.m[k]={y:g(1,k),a7:mean(span(k,1,7)),a30:mean(span(k,1,30)),t:g(0,k),n:span(k,1,30).filter(x=>x!=null).length};
+ const wa=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(wc(i));return mean(r)};c.w7=wa(1,7);c.w30=wa(1,30);c.last=nt(0);c.s7=nm('asleep',1,7);c.s30=nm('asleep',1,30);c.b30=nm('bed',1,30);
+ c.weeks=[];for(let w=7;w>=0;w--){const a=w*7+1,b=w*7+7,s=mean(span('steps',a,b));if(s==null)continue;let q=0;for(let i=a;i<=b;i++)q+=wc(i)||0;c.weeks.push({from:add(T,-b),to:add(T,-a),steps:s,energy:mean(span('energy',a,b)),exercise:mean(span('exercise',a,b)),w:q})}
+ c.st8=mean(span('steps',1,56));
+ const S=c.last,p=[];
+ const hv=c.m.hrv.t!=null?c.m.hrv.t:null,rv=c.m.resting.t!=null?c.m.resting.t:null;c.hv=hv;c.rv=rv;
+ const add1=(n,w,v,txt,up)=>p.push({n,w,v:clamp(v),txt,up});
+ if(hv!=null&&c.m.hrv.a30){const d=(hv/c.m.hrv.a30-1)*100;add1('hrv',35,80+1.4*d,'overnight HRV of '+hv.toFixed(1)+' ms, '+(Math.abs(d)<3?'in line with':Math.abs(Math.round(d))+'% '+(d<0?'below':'above'))+' your 30-day average of '+c.m.hrv.a30.toFixed(1))}
+ if(rv!=null&&c.m.resting.a30){const d=rv-c.m.resting.a30;add1('rhr',25,80-3*d,'resting heart rate of '+Math.round(rv)+' bpm, '+(Math.abs(d)<1.5?'right at':Math.abs(Math.round(d))+' '+(d>0?'above':'below'))+' your 30-day average')}
+ if(S&&c.s30){const d=S.asleep-c.s30;add1('sleep',25,80+d/5,hm(S.asleep)+' of sleep, '+(Math.abs(d)<8?'about your average':dur(d)+' '+(d>0?'more':'less')+' than your average'))}
+ if(c.m.energy.y!=null&&c.m.energy.a30){const r=c.m.energy.y/c.m.energy.a30;add1('load',15,75-40*(r-1),r<.8?'an easy day yesterday':r>1.25?'a hard day yesterday':'a normal activity load yesterday')}
+ const W=p.reduce((a,x)=>a+x.w,0);if(W>=50){c.rec=Math.round(p.reduce((a,x)=>a+x.v*x.w,0)/W);c.band=c.rec>=80?'Strong':c.rec>=65?'Good':c.rec>=50?'Fair':'Low'}c.parts=p;
+ if(S){const d1=S.asleep>=420?100:100-(420-S.asleep)*.8,d2=c.s30?80+(S.asleep-c.s30)/5:d1,share=S.D!=null&&S.asleep?(S.D+S.R)/S.asleep:null,eff=S.asleep/(S.asleep+S.aw)*100,dev=c.b30!=null?S.bed-c.b30:null;c.eff=eff;c.share=share;c.dev=dev;
+  const q=[[40,(clamp(d1)+clamp(d2))/2],[20,eff],[10,100-2*S.wk-.3*S.aw]];if(share&&S.D+S.R>0)q.push([20,share/.45*100]);if(dev!=null)q.push([10,100-Math.abs(dev)*.6]);
+  const w=q.reduce((a,x)=>a+x[0],0);c.sleep=Math.round(q.reduce((a,x)=>a+x[0]*clamp(x[1]),0)/w)}
+ return c}
+const pct=(a,b)=>a==null||!b?'–':(d=>(d>0?'+':d<0?'−':'')+Math.abs(d)+'%')(Math.round((a/b-1)*100));
+const label=t=>{const s=t.replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase();return s==='mind and body'?'mind and body':s};
+function streak(f){let n=0;while(n<400&&f(n+1))n++;return n}
+
+/* ---------- words ---------- */
+function brief(c){const m=c.m,o=[];if(m.steps.y==null)return "Yesterday's activity hasn't come through yet. Run the Shortcut again with the phone unlocked.";
+ const r=mean([m.steps.y/m.steps.a30,m.energy.y!=null&&m.energy.a30?m.energy.y/m.energy.a30:null]),w=c.g(1,'w');
+ o.push(fmtD(add(c.T,-1),{weekday:'long'})+' was '+(r<.75?'a quiet day':r<.92?'a little lighter than usual':r<=1.1?'a normal day':r<=1.35?'an active day':'a big day')+': '+n0(m.steps.y)+' steps'+(w?(w.length?' and '+w.map(x=>(x.m?x.m+' min of ':'')+label(x.t)).join(', '):' and no logged workouts'):'')+'.');
+ const p=c.nt(1),S=c.last;if(p&&c.s30&&p.asleep<c.s30-45)o.push('It followed a short night of '+hm(p.asleep)+(p.nap>=20?', partly made up by a '+hm(p.nap)+' nap':'')+'.');
+ o.push(S?'Last night you slept '+hm(S.asleep)+(c.s30?(Math.abs(S.asleep-c.s30)<10?', about your average':', '+dur(S.asleep-c.s30)+' '+(S.asleep>c.s30?'above':'below')+' your average'):'')+'.':"Last night's sleep hasn't synced yet.");return o.join(' ')}
+function watch(c){const w=c.weeks,L=w.length,m=c.m;let a=0;
+ if(m.resting.a30&&[0,1,2].every(i=>c.g(i,'resting')!=null&&c.g(i,'resting')>=m.resting.a30+5))return 'your resting heart rate has been at least 5 bpm above your average for three days. Take it easier, and check with your doctor if it lasts or you feel unwell.';
+ if(m.hrv.a30&&[0,1,2].every(i=>c.g(i,'hrv')!=null&&c.g(i,'hrv')<m.hrv.a30*.85))return 'your HRV has been more than 15% below average for three days, which can be a sign of strain. Keep today light.';
+ while(a<L-1&&w[L-1-a].steps<w[L-2-a].steps)a++;
+ if(a>=2){const d=Math.round((1-w[L-1].steps/w[L-1-a].steps)*100);if(d>=10)return 'daily steps have fallen '+a+' weeks in a row and are down '+d+'% from the week of '+fmtD(w[L-1-a].from)+'.'+(c.st8&&w[L-1].steps<c.st8?' Last week was also below your 8-week average of '+n0(c.st8)+'.':'')}
+ if(c.s7&&c.s7<390)return 'you averaged '+hm(c.s7)+' of sleep over the last week, under the 7-hour target.';
+ if(L>1&&w[L-1].energy&&w[L-2].energy&&w[L-1].energy>w[L-2].energy*1.35)return 'active energy jumped '+Math.round((w[L-1].energy/w[L-2].energy-1)*100)+'% in a week. Build in an easier day.';
+ return 'nothing stands out. Keep an eye on whether your steps stay near '+n0(m.steps.a30||0)+' a day.'}
+function wins(c){const o=[],m=c.m,ex=streak(i=>c.g(i,'exercise')>=30),wk=streak(i=>c.wc(i)>0);
+ if(ex>=5)o.push('<b>'+ex+' days in a row</b> with at least 30 exercise minutes.');if(wk>=5)o.push('<b>'+wk+' days in a row</b> with a logged workout.');
+ let best=true;for(let i=2;i<=28;i++)if(c.g(i,'steps')>=m.steps.y)best=false;if(best&&m.steps.y)o.unshift('<b>'+n0(m.steps.y)+' steps yesterday</b>, your best in four weeks.');
+ let yo=0;for(let i=1;i<=7;i++)if((c.g(i,'w')||[]).some(x=>/yoga/i.test(x.t)))yo++;if(yo>=3)o.push('<b>Yoga on '+yo+' of the last 7 days.</b>');
+ if(c.last&&c.s30&&c.last.asleep>c.s30+15)o.push('<b>'+hm(c.last.asleep)+' of sleep</b>, '+dur(c.last.asleep-c.s30)+' more than your average.');
+ if(m.resting.a7&&m.resting.a30&&m.resting.a7<m.resting.a30-1)o.push('<b>Resting heart rate is trending down:</b> '+m.resting.a7.toFixed(0)+' this week against '+m.resting.a30.toFixed(0)+' for the month.');
+ if(!o.length&&m.exercise.y)o.push('<b>'+Math.round(m.exercise.y)+' exercise minutes yesterday.</b> Every one counts.');return o.slice(0,3)}
+function plan(c,wx){const o=[],bike=wx&&wx.days[0]&&wx.days[0].v==='Yes';
+ if(c.rec!=null&&c.rec<50)o.push('<b>Make it an easy day.</b> Stick to gentle yoga or a short walk and skip hard efforts.');
+ else if(bike)o.push('<b>Ride today if you can.</b> The best window is '+wx.days[0].win+(c.rec<65?', but keep the effort easy.':'.'));
+ else if(c.rec!=null&&c.rec<65)o.push('<b>Keep it light to moderate.</b> Yoga plus an easy 20–30 minute walk is plenty.');
+ else if(c.rec>=80)o.push("<b>You're well recovered.</b> It's a good day for a longer walk or a harder session.");
+ else o.push('<b>Go for a moderate day.</b> Your usual workout plus a 30–40 minute walk'+(c.m.steps.a7<c.m.steps.a30*.9?' will help turn the step trend around.':'.'));
+ if(c.last&&c.last.asleep<420)o.push('<b>Protect tonight\'s sleep.</b> Aim to be asleep by '+clock(Math.round(((c.b30!=null?c.b30:-75)-20)/15)*15)+' and keep any nap short.');
+ else if(c.dev!=null&&Math.abs(c.dev)>45)o.push('<b>Steady your bedtime.</b> Last night was '+Math.abs(Math.round(c.dev))+' min '+(c.dev>0?'later':'earlier')+' than usual.');
+ else o.push('<b>Repeat last night.</b> Keep the same bedtime.');return o}
+
+/* ---------- charts ---------- */
+function stepsSvg(c){const v=[],a=[];for(let i=28;i>=1;i--){v.push(c.g(i,'steps'));const s=[];for(let j=i;j<i+7;j++)s.push(c.g(j,'steps'));a.push(mean(s))}
+ const mx=Math.ceil(Math.max(...v.map(x=>x||0),1000)/4000)*4000,X=i=>42+i*11.3,Y=q=>170-q/mx*155;let s='';
+ for(let q=0;q<=mx;q+=mx/4)s+='<line x1="40" x2="358" y1="'+Y(q)+'" y2="'+Y(q)+'" stroke="var(--line)"/><text x="35" y="'+(Y(q)+4)+'" text-anchor="end">'+(q/1000)+'k</text>';
+ v.forEach((q,i)=>{if(q!=null)s+='<rect x="'+X(i)+'" y="'+Y(q)+'" width="8.5" height="'+(170-Y(q))+'" rx="2" fill="var(--bar)"><title>'+fmtD(add(c.T,i-28))+': '+n0(q)+' steps</title></rect>'});
+ let d='',pen=0;a.forEach((q,i)=>{if(q==null){pen=0;return}d+=(pen?'L':'M')+(X(i)+4)+' '+Y(q);pen=1});s+='<path d="'+d+'" fill="none" stroke="var(--avg)" stroke-width="2.5" stroke-linejoin="round"/>';
+ [0,9,18,27].forEach(i=>s+='<text x="'+(X(i)+4)+'" y="190" text-anchor="'+(i===27?'end':i?'middle':'start')+'">'+fmtD(add(c.T,i-28))+'</text>');
+ return '<div class="key"><span><i style="background:var(--bar)"></i>Daily steps</span><span><i style="background:var(--avg)"></i>7-day average'+(a[27]!=null?' (now '+n0(a[27])+')':'')+'</span></div><svg viewBox="0 0 360 196" role="img" aria-label="Daily steps for 28 days. Highest '+n0(Math.max(...v.map(x=>x||0)))+', 7-day average now '+n0(a[27]||0)+'.">'+s+'</svg>'}
+function sleepSvg(S){const tot=S.wake-S.bed,k=300/tot,Y={A:8,R:42,C:76,D:110,U:76},F={A:'awake',R:'rem',C:'core',D:'deep',U:'core'},N={A:'Awake',R:'REM',C:'Core',D:'Deep',U:'Asleep'};let s='';
+ ['A','R','C','D'].forEach(q=>s+='<text x="0" y="'+(Y[q]+15)+'">'+N[q]+'</text><line x1="54" x2="354" y1="'+(Y[q]+25)+'" y2="'+(Y[q]+25)+'" stroke="var(--line)"/>');
+ [54,354].forEach(x=>s+='<line x1="'+x+'" x2="'+x+'" y1="4" y2="168" stroke="var(--mut)"/>');
+ S.segs.forEach(g=>{if(!Y[g[0]])return;s+='<rect x="'+(54+g[1]*k).toFixed(1)+'" y="'+Y[g[0]]+'" width="'+Math.max(1.6,g[2]*k).toFixed(1)+'" height="21" rx="1.5" fill="var(--'+F[g[0]]+')"><title>'+N[g[0]]+': '+Math.max(1,Math.round(g[2]))+' min</title></rect>'});
+ for(let h=Math.ceil(S.bed/120)*120;h<S.wake;h+=120){const x=54+(h-S.bed)*k;if(x>74&&x<334)s+='<text x="'+x+'" y="154" text-anchor="middle">'+clock(h).replace(':00','')+'</text>'}
+ return '<svg viewBox="0 0 360 188" role="img" aria-label="Sleep stages. Asleep at '+clock(S.bed)+', woke at '+clock(S.wake)+'.">'+s+'<text class="e" x="54" y="183">Asleep '+clock(S.bed)+'</text><text class="e" x="354" y="183" text-anchor="end">Woke '+clock(S.wake)+'</text></svg>'}
+
+/* ---------- National Weather Service ---------- */
+async function weather(){const j=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
+ const p=(await j('https://api.weather.gov/points/'+LAT+','+LON)).properties;
+ const [f,g,ob]=await Promise.all([j(p.forecast),j(p.forecastGridData),j('https://api.weather.gov/stations/KORL/observations/latest').catch(()=>null)]);
+ const G=g.properties,H=(o,conv)=>{const m={};((o&&o.values)||[]).forEach(v=>{const [a,d]=v.validTime.split('/'),q=d.match(/P(?:(\d+)D)?(?:T(?:(\d+)H)?)?/),n=(+(q[1]||0))*24+(+(q[2]||0))||1,t=+new Date(a);for(let i=0;i<n;i++)m[t+i*36e5]=v.value==null?null:conv(v.value)});return m};
+ const C=x=>x*9/5+32,K=x=>x*.621371,tm=H(G.temperature,C),gu=H(G.windGust,K),ws=H(G.windSpeed,K),pr=H(G.probabilityOfPrecipitation,x=>x),L=db.lim,out=[],T=now();
+ const run=(hs,t,q)=>{let b=[],r=[];for(const h of hs){if(h.t>=t&&h.g!=null&&h.g<=q&&(!r.length||h.h===r[r.length-1].h+1))r.push(h);else r=(h.t>=t&&h.g!=null&&h.g<=q)?[h]:[];if(r.length>b.length)b=r.slice()}return b.length>=2?b:null};
+ for(let i=0;i<7;i++){const d=add(T,i),k=iso(d),day=f.properties.periods.find(x=>x.isDaytime&&x.startTime.slice(0,10)===k),hs=[];
+  for(let h=8;h<=17;h++){const t=+new Date(d.getFullYear(),d.getMonth(),d.getDate(),h);if(i===0&&h<T.getHours())continue;if(tm[t]!=null)hs.push({h,t:Math.round(tm[t]),g:gu[t]==null?null:Math.round(gu[t]),w:ws[t],p:pr[t]})}
+  if(!hs.length)continue;const gs=hs.map(h=>h.g).filter(x=>x!=null),peak=gs.length?Math.max(...gs):null,hi=Math.max(...hs.map(h=>h.t));let v,why='',w=run(hs,L.tmin,L.gmax);
+  const W=r=>r?clock(r[0].h*60).replace(':00','')+'–'+clock((r[r.length-1].h+1)*60).replace(':00',''):'';
+  if(w)v='Yes';else if(!gs.length){v='No gust data'}else if(w=run(hs,L.tlow,L.ghigh))v='Marginal';else{v='No';why=hi<L.tlow?'too cold':Math.min(...gs)>L.ghigh?'too gusty':'no 2-hour window'}
+  const rain=Math.max(...hs.map(h=>h.p||0));out.push({d,v,why,win:W(w),hi:day?day.temperature:hi,wind:day?day.windDirection+' '+day.windSpeed.replace(' to ','–').replace(' mph',''):'–',peak,rain,txt:day?day.detailedForecast:''})}
+ const o=ob&&ob.properties,DIR=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];let nowTxt='';
+ if(o&&o.temperature.value!=null){nowTxt="It's "+Math.round(C(o.temperature.value))+'°F'+(o.textDescription?' and '+o.textDescription.toLowerCase():'')+' in Orlando';if(o.windSpeed.value!=null){const q=K(o.windSpeed.value);nowTxt+=q<1?', with calm wind':', with wind '+(o.windDirection.value!=null?'from the '+DIR[Math.round(o.windDirection.value/22.5)%16]+' ':'')+'at '+Math.round(q)+' mph'+(o.windGust.value?', gusting to '+Math.round(K(o.windGust.value)):'')}nowTxt+=' (as of '+new Date(o.timestamp).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+').'}
+ return {days:out,now:nowTxt,at:new Date(f.properties.updateTime||f.properties.generatedAt)}}
+
+/* ---------- page ---------- */
+function render(wx,err){const c=calc(),m=c.m,S=c.last,rg=(a,b)=>fmtD(add(c.T,-a))+'–'+fmtD(add(c.T,-b)),f=(x,d)=>x==null?'–':d?x.toFixed(d):n0(x);
+ if(!Object.keys(db.days).length){$('note').innerHTML='<h1>Coaching note</h1><p>There\'s no data on this device yet. Import your history file, then set up the iPhone Shortcut below.</p>';$('setup').open=true;return}
+ const w=c.g(1,'w'),row=(n,k,d)=>'<tr><td>'+n+'</td><td>'+f(m[k].y,d)+'</td><td>'+f(m[k].a7,d)+'</td><td>'+f(m[k].a30,d)+'</td><td>'+pct(m[k].y,m[k].a30)+'</td></tr>';let h='';
+ h+='<h1>Coaching note: '+fmtD(c.T,{weekday:'long',month:'short',day:'numeric'})+'</h1><p class="mut">Based on Apple Health'+(db.updated?', last updated '+new Date(db.updated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'')+'. Scores are estimates. 7-day average: '+rg(7,1)+'. 30-day average: '+rg(30,1)+(m.steps.n<30?' ('+m.steps.n+' days on file)':'')+'.</p>';
+ if(m.steps.y==null)h+='<div class="watch">Yesterday\'s numbers are missing. Tap Refresh from Apple Health below.</div>';
+ h+='<h2>Yesterday in brief</h2><p>'+esc(brief(c))+'</p>';
+ h+='<h2>Yesterday at a glance</h2><div class="wrap"><table class="gl"><tr><th>Metric</th><th>Yesterday</th><th>7-day avg</th><th>30-day avg</th><th>vs. 30-day</th></tr>'+row('Steps','steps')+row('Active kcal','energy')+row('Exercise min','exercise')
+  +'<tr><td>Workouts</td><td>'+(w?w.length?w.map(x=>esc(label(x.t))+(x.m?', '+x.m+' min':'')).join('<br>'):'None':'–')+'</td><td>'+f(c.w7,1)+'/day</td><td>'+f(c.w30,1)+'/day</td><td>'+(w?w.length>c.w30+.4?'More':w.length<c.w30-.4?'Fewer':'Typical':'–')+'</td></tr>'
+  +'<tr><td>Sleep, last night (h:mm)</td><td>'+hc(S&&S.asleep)+'</td><td>'+hc(c.s7)+'</td><td>'+hc(c.s30)+'</td><td>'+(S&&c.s30?(S.asleep>=c.s30?'+':'−')+Math.abs(Math.round(S.asleep-c.s30))+' min':'–')+'</td></tr>'
+  +row('Resting HR (bpm)','resting')+row('HRV (ms)','hrv',1)+'</table></div>';
+ h+='<h2>Activity trend</h2><p class="mut">Daily averages by week</p><div class="wrap"><table><tr><th>Week</th><th>Steps</th><th>Kcal</th><th>Exercise min</th><th>Workouts</th></tr>'+c.weeks.map(x=>'<tr><td>'+fmtD(x.from)+'–'+fmtD(x.to)+'</td><td>'+f(x.steps)+'</td><td>'+f(x.energy)+'</td><td>'+f(x.exercise)+'</td><td>'+x.w+'</td></tr>').join('')+'</table></div><div class="watch"><b>Watch item:</b> '+esc(watch(c))+'</div>';
+ h+='<h2>Steps, last 28 days</h2><div class="card">'+stepsSvg(c)+'</div>';
+ const W=wins(c);h+='<h2>What to celebrate</h2><ul>'+W.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+ h+='<h2>Recovery Index</h2>';if(c.rec!=null){const s=[...c.parts].sort((a,b)=>(b.v-75)*b.w-(a.v-75)*a.w),up=s.filter(x=>x.v>=75).slice(0,2),dn=s.filter(x=>x.v<70).slice(-1);h+='<div class="card"><div class="score"><b>'+c.rec+'</b><span>'+c.band+'</span></div><div class="meter"><i style="width:'+c.rec+'%"></i></div>'+(up.length?'<p><b>Helping:</b> '+up.map(x=>x.txt).join(', and ')+'.</p>':'')+(dn.length?'<p><b>Holding it back:</b> '+dn[0].txt+'.</p>':'')+'</div>'}else h+='<p>There isn\'t enough data this morning for a score. HRV, resting heart rate or sleep hasn\'t synced.</p>';
+ h+='<h2>Sleep Score</h2>';if(S){h+='<div class="card"><div class="score"><b>'+c.sleep+'</b><span>out of 100</span></div><div class="meter"><i style="width:'+c.sleep+'%"></i></div></div>';
+  if(S.segs)h+='<h2>Sleep stage timeline</h2><div class="card">'+sleepSvg(S)+'</div>';
+  const sh=x=>Math.round(x/S.asleep*100)+'%',r=(a,b,q)=>'<tr><td>'+a+'</td><td>'+b+'</td><td>'+q+'</td></tr>';h+='<h2>Sleep breakdown</h2><div class="wrap"><table class="tl"><tr><th>Component</th><th>Last night</th><th>How it rates</th></tr>'
+  +r('Time asleep',hm(S.asleep),S.asleep>=420?'Meets the 7 h target':Math.round(420-S.asleep)+' min short of 7 h')+r('Efficiency',Math.round(c.eff)+'%',c.eff>=95?'Excellent':c.eff>=88?'Good':'Restless')
+  +(S.D+S.R>0?r('Deep',Math.round(S.D)+' min ('+sh(S.D)+')',S.D/S.asleep>=.13?'Good':'On the low side')+r('REM',Math.round(S.R)+' min ('+sh(S.R)+')',S.R/S.asleep>=.18?'Good':'On the low side')+r('Core',Math.round(S.C)+' min ('+sh(S.C)+')','–'):'')
+  +r('Wake-ups',S.wk+', '+Math.round(S.aw)+' min total',S.aw<=15?'Low':S.aw<=35?'Moderate':'High')+r('Fell asleep',clock(S.bed),c.dev==null?'–':Math.abs(c.dev)<10?'Right at your average':Math.abs(Math.round(c.dev))+' min '+(c.dev<0?'earlier':'later')+' than average')+'</table></div><p class="mut">Efficiency covers the time from falling asleep to waking.</p>'}
+ else h+='<p>Last night\'s sleep hasn\'t synced. Open the Health app for a moment, then refresh.</p>';
+ h+='<h2>Today\'s plan</h2>';if(wx){h+='<p>'+esc(wx.now)+(wx.days[0]&&wx.days[0].txt?' <b>Forecast:</b> '+esc(wx.days[0].txt):'')+'</p>'}else h+='<p class="mut">'+(err?"The weather didn't load. Check your connection, and your VPN if it's on, then reload.":'Loading the weather…')+'</p>';
+ h+='<ol>'+plan(c,wx).map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+ if(wx){const L=db.lim;h+='<h2>Biking outlook</h2><p class="mut">Looks for at least 2 hours between 8 AM and 6 PM at '+L.tmin+'°F or warmer with gusts of '+L.gmax+' mph or less. Marginal allows '+L.tlow+'°F and '+L.ghigh+' mph.</p><div class="wrap"><table class="tl"><tr><th>Day</th><th>High</th><th>Wind (mph)</th><th>Peak gust</th><th>Ride?</th></tr>'
+  +wx.days.map(d=>'<tr><td>'+fmtD(d.d,{weekday:'short'})+'</td><td>'+d.hi+'°F</td><td>'+esc(d.wind)+'</td><td>'+(d.peak==null?'–':d.peak)+'</td><td><b>'+d.v+'</b>'+(d.win?'<br>'+d.win:d.why?'<br>'+d.why:'')+(d.rain>=40?'<br>rain '+Math.round(d.rain)+'%':'')+'</td></tr>').join('')+'</table></div><p class="mut">Source: National Weather Service, updated '+wx.at.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'})+'.</p>'}
+ $('note').innerHTML=h}
+let wxc=null;async function go(){render(wxc);if(!Object.keys(db.days).length)return;try{wxc=await weather();render(wxc)}catch(e){render(null,true)}}
+function hash(){const m=location.hash.match(/^#d=([\s\S]*)$/);if(!m)return false;const raw=m[1];history.replaceState(null,'',location.pathname);try{ingest(decodeURIComponent(raw.replace(/\+/g,'%20')))}catch(e){say(e.message)}return true}
+
+/* ---------- setup and tools ---------- */
+const TPL=['=steps','=steps date','=energy','=energy date','=exercise','=exercise date','=resting','=resting date','=hrv','=hrv date','=sleep','=sleep start','=sleep end','=workout','=workout start','=workout end'].join('\n\n')+'\n';
+const URLP=location.origin.startsWith('http')?location.origin+location.pathname+'#d=':'https://YOUR-NAME.github.io/coaching-note/#d=';
+$('setupBody').innerHTML='<p>Do this once on your iPhone. First install the free <b>Actions</b> app by Sindre Sorhus from the App Store. Shortcuts can\'t read workouts without it.</p><ol><li>Open <b>Shortcuts</b>, tap <b>+</b>, and name it exactly <b>Coaching Note</b>.</li>'
++'<li>Add <b>Find Health Samples</b> six times. In each one, add the filter <b>Start Date is in the last 7 days</b>, and sort by <b>Start Date</b>. Set the types in this order:<ul><li><b>Steps</b>: add the filter Source is your Apple Watch, and Group By Day</li><li><b>Active Calories</b> (or Active Energy): same Source filter, Group By Day</li><li><b>Exercise Minutes</b>: same Source filter, Group By Day</li><li><b>Resting Heart Rate</b>: no grouping</li><li><b>Heart Rate Variability</b>: no grouping</li><li><b>Sleep</b>: no grouping</li></ul></li>'
++'<li>Add <b>Find Workout</b> from the Actions app, limited to the last 7 days.</li><li>Add a <b>Text</b> action and paste in this template:<pre id="tpl"></pre><button data-copy="tpl">Copy template</button></li>'
++'<li>On the blank line under each label, insert the matching result and tap it to choose the detail. Under <b>=steps</b> put the Steps result set to <b>Value</b>. Under <b>=steps date</b> put the same result set to <b>Start Date</b>. Sleep uses Value, Start Date and End Date. Workouts use Type, Start Date and End Date.</li><li>Tap every date you inserted and set Date Format to <b>ISO 8601</b> with the time turned on.</li>'
++'<li>Add <b>URL Encode</b>. It should pick up the Text.</li><li>Add <b>Open URLs</b>. Paste this address, then insert the URL Encoded Text right after it with no space:<pre id="addr"></pre><button data-copy="addr">Copy address</button></li><li>Tap <b>Play</b> and allow access to every Health type it asks for.</li><li>Use <b>Add to Home Screen</b> on the <i>Shortcut</i>, not on this web page. A Home Screen copy of the page keeps separate storage and would look empty.</li></ol>';
+$('tpl').textContent=TPL;$('addr').textContent=URLP;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent='Copied'}catch(x){b.textContent='Press and hold the text to copy it'}});
+for(const k of ['tmin','tlow','gmax','ghigh'])$(k).value=db.lim[k];
+$('saveLim').onclick=()=>{for(const k of ['tmin','tlow','gmax','ghigh']){const v=+$(k).value;if(v>0)db.lim[k]=v}if(save()){say('Limits saved.');go()}};
+$('paste').onclick=()=>{let t=$('pasteBox').value.trim();if(!t)return say('Paste the Shortcut text first.');try{if(/^%3D/i.test(t))t=decodeURIComponent(t);ingest(t);$('pasteBox').value='';go();scrollTo(0,0)}catch(e){say(e.message);scrollTo(0,0)}};
+$('imp').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.days||!x.nights)throw 0;for(const k in x.days)db.days[k]=Object.assign({},x.days[k],db.days[k]);for(const k in x.nights)db.nights[k]=Object.assign({},x.nights[k],db.nights[k]);if(!db.updated)db.updated=x.updated||null;if(save()){say('History imported: '+Object.keys(x.days).length+' days.');go();scrollTo(0,0)}}catch(q){say("That file isn't a Coaching note history file.")}e.target.value=''};
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='coaching-note-backup.json';a.click()};
+let arm=0;$('clr').onclick=e=>{if(!arm){arm=1;e.target.textContent='Tap again to erase everything';setTimeout(()=>{arm=0;e.target.textContent='Erase history'},5000);return}db=blank();save();say('History erased.');render()};
+addEventListener('hashchange',()=>{if(hash())go()});hash();go();
+</script></body></html>
